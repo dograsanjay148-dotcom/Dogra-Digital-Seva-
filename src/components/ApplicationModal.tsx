@@ -301,22 +301,22 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-0 sm:p-4 overflow-x-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="application-modal-title"
       onClick={resetAndClose}
     >
       <div
-        className="w-full sm:max-w-2xl max-h-[94vh] bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 flex flex-col overflow-hidden"
+        className="w-full max-w-full sm:max-w-2xl max-h-[94vh] bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#0B1F4D] text-white px-5 py-4 sm:px-7 flex items-center justify-between gap-4 border-b border-[#1E3A8A]">
-          <div>
-            <h2 id="application-modal-title" className="text-lg sm:text-xl font-bold">
+        <div className="bg-[#0B1F4D] text-white px-4 py-4 sm:px-7 flex items-center justify-between gap-3 sm:gap-4 border-b border-[#1E3A8A]">
+          <div className="min-w-0 flex-1">
+            <h2 id="application-modal-title" className="text-lg sm:text-xl font-bold break-words">
               {t.formTitle}
             </h2>
-            <p className="text-xs text-blue-100 mt-0.5">{t.formSubtitle}</p>
+            <p className="text-xs text-blue-100 mt-0.5 break-words">{t.formSubtitle}</p>
           </div>
           <button
             type="button"
@@ -329,7 +329,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
         </div>
 
         {submittedResult ? (
-          <div className="p-6 sm:p-8 text-center space-y-5 overflow-y-auto">
+          <div className="p-5 sm:p-8 text-center space-y-5 overflow-y-auto overflow-x-hidden">
             <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
@@ -340,22 +340,22 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
               </p>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 max-w-md mx-auto">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 w-full max-w-md mx-auto">
               <div className="text-xs font-medium text-slate-500 mb-1">Tracking ID</div>
-              <div className="flex items-center justify-center gap-3">
-                <span className="font-mono-tabular text-lg font-bold text-[#0B1F4D]">
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <span className="font-mono-tabular text-base sm:text-lg font-bold text-[#0B1F4D] break-all">
                   {submittedResult.trackingCode}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyTracking}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? t.copied : t.copyTracking}</span>
                 </button>
               </div>
-              <div className="text-xs text-slate-500 mt-2">{submittedResult.serviceName}</div>
+              <div className="text-xs text-slate-500 mt-2 break-words">{submittedResult.serviceName}</div>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
@@ -363,30 +363,30 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                 href={submittedResult.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors"
               >
-                <MessageCircle className="w-5 h-5" />
+                <MessageCircle className="w-5 h-5 shrink-0" />
                 <span>{t.openWhatsAppNow}</span>
               </a>
               <button
                 type="button"
                 onClick={resetAndClose}
-                className="inline-flex items-center justify-center px-5 py-3.5 min-h-[48px] rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3.5 min-h-[48px] rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 transition-colors"
               >
                 {t.close}
               </button>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-5 py-5 sm:px-7 space-y-4">
+          <form onSubmit={handleSubmit} className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden px-4 py-5 sm:px-7 space-y-4">
             {submitError && (
-              <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm">
+              <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm break-words">
                 {submitError}
               </div>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="app-fullname" className="block text-xs font-semibold text-slate-700 mb-1.5">
                   {t.fullName} <span className="text-red-600">*</span>
                 </label>
@@ -398,12 +398,12 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Rahul Sharma"
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
+                  className="w-full min-w-0 min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
                 />
                 {errors.fullName && <p className="text-xs text-red-600 mt-1">{errors.fullName}</p>}
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="app-mobile" className="block text-xs font-semibold text-slate-700 mb-1.5">
                   {t.mobileNumber} <span className="text-red-600">*</span>
                 </label>
@@ -415,14 +415,14 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                   value={mobileNumber}
                   onChange={(e) => setMobileNumber(e.target.value)}
                   placeholder="e.g. 9876543210"
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 font-mono-tabular focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
+                  className="w-full min-w-0 min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 font-mono-tabular focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
                 />
                 {errors.mobileNumber && <p className="text-xs text-red-600 mt-1">{errors.mobileNumber}</p>}
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="app-service" className="block text-xs font-semibold text-slate-700 mb-1.5">
                   {t.selectedService} <span className="text-red-600">*</span>
                 </label>
@@ -430,7 +430,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                   id="app-service"
                   value={selectedServiceId}
                   onChange={(e) => setSelectedServiceId(e.target.value)}
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
+                  className="w-full min-w-0 max-w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
                 >
                   {activeServices.map((srv) => (
                     <option key={srv.id} value={srv.id}>
@@ -443,7 +443,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                 )}
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="app-district" className="block text-xs font-semibold text-slate-700 mb-1.5">
                   {t.district} <span className="text-red-600">*</span>
                 </label>
@@ -451,7 +451,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                   id="app-district"
                   value={district}
                   onChange={(e) => setDistrict(e.target.value)}
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
+                  className="w-full min-w-0 max-w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
                 >
                   {JK_DISTRICTS.map((dist) => (
                     <option key={dist} value={dist}>
@@ -464,7 +464,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="app-number" className="block text-xs font-semibold text-slate-700 mb-1.5">
                   {t.applicationNumber}{' '}
                   <span className="text-slate-400 font-normal">({t.optionalLabel})</span>
@@ -476,11 +476,11 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                   value={applicationNumber}
                   onChange={(e) => setApplicationNumber(e.target.value)}
                   placeholder="If already applied / existing ID"
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
+                  className="w-full min-w-0 min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="app-address" className="block text-xs font-semibold text-slate-700 mb-1.5">
                   {t.address}{' '}
                   <span className="text-slate-400 font-normal">({t.optionalLabel})</span>
@@ -492,12 +492,12 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="Village / Tehsil / Mohalla"
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
+                  className="w-full min-w-0 min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
                 />
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label htmlFor="app-message" className="block text-xs font-semibold text-slate-700 mb-1.5">
                 {t.messageLabel}
               </label>
@@ -512,21 +512,21 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                     ? 'अपनी आवश्यकता या समस्या के बारे में संक्षेप में लिखें...'
                     : 'Describe your requirement, form details, or question...'
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
+                className="w-full min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#163A8C] focus:border-[#163A8C]"
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label htmlFor="app-file" className="block text-xs font-semibold text-slate-700 mb-1.5">
                 {t.documentUpload}{' '}
                 <span className="text-slate-400 font-normal">({t.optionalLabel})</span>
               </label>
               <label
                 htmlFor="app-file"
-                className="flex items-center gap-3 px-4 py-3 min-h-[48px] rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 cursor-pointer transition-colors"
+                className="w-full min-w-0 overflow-hidden flex items-center gap-3 px-4 py-3 min-h-[48px] rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 cursor-pointer transition-colors"
               >
                 <FileUp className="w-5 h-5 text-[#163A8C] shrink-0" />
-                <span className="text-xs sm:text-sm text-slate-700 truncate">
+                <span className="min-w-0 flex-1 text-xs sm:text-sm text-slate-700 truncate">
                   {attachmentName || (lang === 'hi' ? 'दस्तावेज चुनें (JPG, PNG, PDF)' : 'Choose document file (JPG, PNG, PDF)')}
                 </span>
                 <input
@@ -538,23 +538,23 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                 />
               </label>
               {errors.file && <p className="text-xs text-red-600 mt-1">{errors.file}</p>}
-              {attachmentNote && <p className="text-xs text-slate-600 mt-1">{attachmentNote}</p>}
+              {attachmentNote && <p className="text-xs text-slate-600 mt-1 break-words">{attachmentNote}</p>}
             </div>
 
-            <div className="pt-2 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+            <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={resetAndClose}
-                className="px-5 py-3 min-h-[46px] rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 transition-colors"
+                className="w-full sm:w-auto px-5 py-3 min-h-[46px] rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 transition-colors"
               >
                 {t.close}
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-[#0B1F4D] text-white text-sm font-semibold hover:bg-[#163A8C] disabled:opacity-60 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-[#0B1F4D] text-white text-sm font-semibold hover:bg-[#163A8C] disabled:opacity-60 transition-colors"
               >
-                <Send className="w-4 h-4 text-amber-300" />
+                <Send className="w-4 h-4 text-amber-300 shrink-0" />
                 <span>{isSubmitting ? t.submitting : t.submitAndWhatsApp}</span>
               </button>
             </div>

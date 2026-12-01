@@ -50,32 +50,32 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-0 sm:p-4 overflow-x-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="service-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-3xl max-h-[92vh] bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 flex flex-col overflow-hidden"
+        className="w-full max-w-full sm:max-w-3xl max-h-[92vh] bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="bg-[#0B1F4D] text-white px-5 py-4 sm:px-7 sm:py-5 flex items-start justify-between gap-4 border-b border-[#1E3A8A]">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs text-amber-300 font-medium mb-1">
+        <div className="bg-[#0B1F4D] text-white px-4 py-4 sm:px-7 sm:py-5 flex items-start justify-between gap-3 sm:gap-4 border-b border-[#1E3A8A]">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-amber-300 font-medium mb-1">
               <span>{categoryName}</span>
               <span aria-hidden="true">·</span>
               <span>{siteConfig.brandName}</span>
             </div>
             <h2
               id="service-modal-title"
-              className="text-xl sm:text-2xl font-bold text-white leading-snug"
+              className="text-lg sm:text-2xl font-bold text-white leading-snug break-words"
             >
               {serviceName}
             </h2>
             {lang === 'en' && service.nameHi && (
-              <p className="text-xs text-blue-100 mt-0.5">{service.nameHi}</p>
+              <p className="text-xs text-blue-100 mt-0.5 break-words">{service.nameHi}</p>
             )}
           </div>
           <button
@@ -89,14 +89,14 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
         </div>
 
         {/* Scrollable details */}
-        <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-7 space-y-6">
+        <div className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden px-4 py-5 sm:px-7 sm:py-6 space-y-6">
           {/* Complete Description */}
-          <section>
+          <section className="min-w-0">
             <h3 className="flex items-center gap-2 text-sm font-bold text-[#0B1F4D] mb-2">
               <Info className="w-4 h-4 text-amber-600 shrink-0" />
               <span>{t.serviceDescription}</span>
             </h3>
-            <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed whitespace-pre-line">
+            <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed whitespace-pre-line break-words">
               {description}
             </p>
           </section>
@@ -105,22 +105,22 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
 
           {/* Eligibility & Required Documents */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <section>
+            <section className="min-w-0">
               <h3 className="flex items-center gap-2 text-sm font-bold text-[#0B1F4D] mb-2">
                 <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>{t.eligibility}</span>
               </h3>
-              <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+              <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line break-words">
                 {eligibility}
               </p>
             </section>
 
-            <section>
+            <section className="min-w-0">
               <h3 className="flex items-center gap-2 text-sm font-bold text-[#0B1F4D] mb-2">
                 <FileText className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>{t.requiredDocuments}</span>
               </h3>
-              <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+              <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line break-words">
                 {requiredDocs}
               </p>
             </section>
@@ -129,12 +129,12 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           <hr className="border-slate-100" />
 
           {/* Application Process */}
-          <section>
+          <section className="min-w-0">
             <h3 className="flex items-center gap-2 text-sm font-bold text-[#0B1F4D] mb-2">
               <ListChecks className="w-4 h-4 text-amber-600 shrink-0" />
               <span>{t.applicationProcess}</span>
             </h3>
-            <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+            <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line break-words">
               {processText}
             </p>
           </section>
@@ -142,8 +142,8 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           <hr className="border-slate-100" />
 
           {/* Official Website Link */}
-          <section className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="min-w-0">
+          <section className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="text-xs font-semibold text-slate-500 mb-0.5">{t.officialWebsite}</div>
               {safeOfficialUrl ? (
                 <p className="text-sm font-medium text-[#163A8C] truncate">{safeOfficialUrl}</p>
@@ -156,7 +156,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                 href={safeOfficialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-white border border-slate-300 text-slate-900 text-xs font-semibold hover:border-[#163A8C] hover:text-[#163A8C] transition-colors whitespace-nowrap shrink-0"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-white border border-slate-300 text-slate-900 text-xs font-semibold hover:border-[#163A8C] hover:text-[#163A8C] transition-colors whitespace-nowrap shrink-0"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>{t.officialWebsite}</span>
@@ -165,34 +165,34 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           </section>
 
           {/* Important Instructions */}
-          <section className="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+          <section className="bg-amber-50/70 border border-amber-200 rounded-xl p-4 min-w-0">
             <h3 className="flex items-center gap-2 text-sm font-bold text-amber-950 mb-1.5">
               <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0" />
               <span>{t.importantInstructions}</span>
             </h3>
-            <p className="text-sm text-amber-950/90 leading-relaxed whitespace-pre-line">
+            <p className="text-sm text-amber-950/90 leading-relaxed whitespace-pre-line break-words">
               {instructions}
             </p>
           </section>
         </div>
 
         {/* Sticky action footer */}
-        <div className="border-t border-slate-200 bg-white px-5 py-4 sm:px-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="border-t border-slate-200 bg-white px-4 py-4 sm:px-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-800 text-sm font-semibold hover:bg-emerald-100 transition-colors whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-800 text-sm font-semibold hover:bg-emerald-100 transition-colors whitespace-nowrap"
           >
-            <MessageCircle className="w-4 h-4" />
+            <MessageCircle className="w-4 h-4 shrink-0" />
             <span>{t.whatsappEnquiry}</span>
           </a>
           <button
             type="button"
             onClick={() => onApply(service)}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-[#0B1F4D] text-white text-sm font-semibold hover:bg-[#163A8C] transition-colors whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-[#0B1F4D] text-white text-sm font-semibold hover:bg-[#163A8C] transition-colors whitespace-nowrap"
           >
-            <Send className="w-4 h-4 text-amber-300" />
+            <Send className="w-4 h-4 text-amber-300 shrink-0" />
             <span>{t.applyNow}</span>
           </button>
         </div>

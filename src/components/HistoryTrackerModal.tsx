@@ -174,22 +174,22 @@ export const HistoryTrackerModal: React.FC<HistoryTrackerModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-0 sm:p-4 overflow-x-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="tracker-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-2xl max-h-[90vh] bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 flex flex-col overflow-hidden"
+        className="w-full max-w-full sm:max-w-2xl max-h-[90vh] bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#0B1F4D] text-white px-5 py-4 sm:px-7 flex items-center justify-between gap-4 border-b border-[#1E3A8A]">
-          <div>
-            <h2 id="tracker-modal-title" className="text-lg sm:text-xl font-bold">
+        <div className="bg-[#0B1F4D] text-white px-4 py-4 sm:px-7 flex items-center justify-between gap-3 sm:gap-4 border-b border-[#1E3A8A]">
+          <div className="min-w-0 flex-1">
+            <h2 id="tracker-modal-title" className="text-lg sm:text-xl font-bold break-words">
               {t.trackTitle}
             </h2>
-            <p className="text-xs text-blue-100 mt-0.5">{t.trackSubtitle}</p>
+            <p className="text-xs text-blue-100 mt-0.5 break-words">{t.trackSubtitle}</p>
           </div>
           <button
             type="button"
@@ -201,7 +201,7 @@ export const HistoryTrackerModal: React.FC<HistoryTrackerModalProps> = ({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-7 space-y-6">
+        <div className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden px-4 py-5 sm:px-7 sm:py-6 space-y-6">
           {/* Live lookup */}
           <form onSubmit={handleLookup} className="space-y-3">
             <label htmlFor="tracking-lookup-input" className="block text-xs font-semibold text-slate-700">
@@ -214,24 +214,24 @@ export const HistoryTrackerModal: React.FC<HistoryTrackerModalProps> = ({
                 value={trackingInput}
                 onChange={(e) => setTrackingInput(e.target.value)}
                 placeholder="DDS-261130-ABCD"
-                className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono-tabular text-sm uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#163A8C]"
+                className="w-full flex-1 min-w-0 min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono-tabular text-sm uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#163A8C]"
               />
               <button
                 type="submit"
                 disabled={isLookingUp}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B1F4D] text-white text-sm font-semibold hover:bg-[#163A8C] disabled:opacity-60 transition-colors whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B1F4D] text-white text-sm font-semibold hover:bg-[#163A8C] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
               >
-                <Search className="w-4 h-4 text-amber-300" />
+                <Search className="w-4 h-4 text-amber-300 shrink-0" />
                 <span>{t.checkStatus}</span>
               </button>
             </div>
-            {lookupError && <p className="text-xs text-red-600">{lookupError}</p>}
+            {lookupError && <p className="text-xs text-red-600 break-words">{lookupError}</p>}
           </form>
 
           {lookupResult && (
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono-tabular text-sm font-bold text-[#0B1F4D]">
+                <span className="font-mono-tabular text-sm font-bold text-[#0B1F4D] break-all">
                   {lookupResult.trackingCode}
                 </span>
                 {(() => {
@@ -244,7 +244,7 @@ export const HistoryTrackerModal: React.FC<HistoryTrackerModalProps> = ({
                   );
                 })()}
               </div>
-              <div className="text-sm font-semibold text-slate-900">{lookupResult.serviceName}</div>
+              <div className="text-sm font-semibold text-slate-900 break-words">{lookupResult.serviceName}</div>
               <div className="text-xs text-slate-600 flex flex-wrap items-center gap-2">
                 <span>{lookupResult.district}</span>
                 <span aria-hidden="true">·</span>
@@ -258,9 +258,9 @@ export const HistoryTrackerModal: React.FC<HistoryTrackerModalProps> = ({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 hover:text-emerald-800"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 hover:text-emerald-800 py-1.5"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>Ask update on WhatsApp</span>
                 </a>
               </div>
@@ -270,7 +270,7 @@ export const HistoryTrackerModal: React.FC<HistoryTrackerModalProps> = ({
           <hr className="border-slate-200" />
 
           {/* Local Browser Enquiry History */}
-          <div>
+          <div className="min-w-0">
             <h3 className="text-sm font-bold text-[#0B1F4D] mb-3">{t.myHistory}</h3>
             {localHistory.length === 0 ? (
               <p className="text-sm text-slate-500 py-4">{t.noHistory}</p>
@@ -282,11 +282,11 @@ export const HistoryTrackerModal: React.FC<HistoryTrackerModalProps> = ({
                   return (
                     <div
                       key={item.trackingCode}
-                      className="p-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0"
                     >
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1">
-                          <span className="font-mono-tabular font-semibold text-[#0B1F4D]">
+                          <span className="font-mono-tabular font-semibold text-[#0B1F4D] break-all">
                             {item.trackingCode}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -297,7 +297,7 @@ export const HistoryTrackerModal: React.FC<HistoryTrackerModalProps> = ({
                         <div className="text-sm font-semibold text-slate-900 truncate">
                           {item.serviceName}
                         </div>
-                        <div className="text-xs text-slate-600 mt-0.5">{item.fullName}</div>
+                        <div className="text-xs text-slate-600 mt-0.5 truncate">{item.fullName}</div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-semibold ${s.classes}`}>

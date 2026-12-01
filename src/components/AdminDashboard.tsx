@@ -639,25 +639,25 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
+    <div className="w-full max-w-full overflow-x-clip min-h-screen bg-slate-50 flex flex-col lg:flex-row">
       {/* Sidebar */}
-      <aside className="w-full lg:w-64 bg-[#0B1F4D] text-white flex flex-col shrink-0 border-b lg:border-b-0 lg:border-r border-[#1E3A8A]">
-        <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between lg:block">
-          <div>
+      <aside className="w-full max-w-full lg:w-64 bg-[#0B1F4D] text-white flex flex-col shrink-0 border-b lg:border-b-0 lg:border-r border-[#1E3A8A]">
+        <div className="px-4 sm:px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3 lg:block">
+          <div className="min-w-0 flex-1">
             <div className="text-sm font-bold tracking-tight text-white">DOGRA ADMIN</div>
             <div className="text-xs text-blue-200 truncate">{user.email}</div>
           </div>
           <button
             type="button"
             onClick={onExitAdmin}
-            className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 text-xs font-medium text-white"
+            className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg bg-white/10 text-xs font-medium text-white shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Portal</span>
           </button>
         </div>
 
-        <nav className="flex lg:flex-col overflow-x-auto lg:overflow-visible px-3 py-2 lg:py-4 gap-1">
+        <nav className="w-full flex flex-wrap lg:flex-col px-3 py-2.5 lg:py-4 gap-1.5">
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (
@@ -665,13 +665,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`flex items-center justify-between gap-2 px-3 py-2 min-h-[42px] rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-white text-[#0B1F4D] font-semibold'
                     : 'text-blue-100 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <span className="flex items-center gap-2.5">
+                <span className="flex items-center gap-2">
                   {item.icon}
                   <span>{item.label}</span>
                 </span>
@@ -710,15 +710,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 flex flex-col">
+      <main className="flex-1 w-full max-w-full min-w-0 flex flex-col">
         {/* Top bar */}
-        <header className="bg-white border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
-          <div className="text-sm text-slate-600">
+        <header className="w-full bg-white border-b border-slate-200 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+          <div className="min-w-0 text-sm text-slate-600">
             <span className="font-semibold text-slate-900">Admin Console</span>
             <span className="mx-2" aria-hidden="true">/</span>
             <span>{navItems.find((n) => n.id === activeTab)?.label}</span>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={handleSeedDefaultCatalog}
@@ -733,7 +733,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
         {bannerFeedback && (
           <div
-            className={`mx-5 mt-4 px-4 py-3 rounded-xl border text-sm font-medium ${
+            className={`mx-4 sm:mx-5 mt-4 px-4 py-3 rounded-xl border text-sm font-medium break-words ${
               bannerFeedback.type === 'success'
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
                 : 'bg-red-50 border-red-200 text-red-900'
@@ -743,7 +743,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
         )}
 
-        <div className="p-5 sm:p-7 space-y-6 flex-1">
+        <div className="w-full max-w-full min-w-0 p-4 sm:p-7 space-y-6 flex-1">
           {/* TAB 1: APPLICATIONS */}
           {activeTab === 'applications' && (
             <div className="space-y-5">
@@ -1300,8 +1300,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </form>
               )}
 
-              <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-                <div className="overflow-x-auto">
+              <div className="w-full max-w-full bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <div className="w-full max-w-full overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
@@ -1388,14 +1388,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {/* TAB 3: NOTIFICATIONS & UPDATES */}
           {activeTab === 'notifications' && (
             <div className="space-y-5">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-base font-bold text-slate-900">
                   Latest Notifications & Important Updates
                 </h2>
                 <button
                   type="button"
                   onClick={openNewNotification}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#0B1F4D] text-white text-sm font-semibold hover:bg-[#163A8C]"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#0B1F4D] text-white text-sm font-semibold hover:bg-[#163A8C] shrink-0"
                 >
                   <Plus className="w-4 h-4 text-amber-300" />
                   <span>Add Notification</span>
@@ -1601,8 +1601,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           {/* TAB 4: CUSTOMER RECORDS */}
           {activeTab === 'customers' && (
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-              <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+            <div className="w-full max-w-full bg-white border border-slate-200 rounded-xl overflow-hidden">
+              <div className="px-4 sm:px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-base font-bold text-slate-900">Customer Records Directory</h2>
                 <span className="text-xs font-mono-tabular text-slate-600">
                   {customerRecords.length} customers
@@ -1613,7 +1613,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   Customer records will populate automatically as applications are submitted.
                 </div>
               ) : (
-                <div className="overflow-x-auto">
+                <div className="w-full max-w-full overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">

@@ -1,0 +1,6 @@
+{
+  "name": "DOGRA DIGITAL SERVICES",
+  "description": "All-in-one digital, government job, education, certificate, and farmer services portal powered by Dogra Students Helping Cyber Cafe and Dogra Digital Seva.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

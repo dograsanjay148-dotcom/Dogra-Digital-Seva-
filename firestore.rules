@@ -1,0 +1,277 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isVerifiedUser() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'dograsanjay945@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidService(data) {
+      return data.keys().hasAll([
+        'id', 'category', 'nameEn', 'nameHi', 'descriptionEn', 'descriptionHi',
+        'eligibilityEn', 'eligibilityHi', 'requiredDocumentsEn', 'requiredDocumentsHi',
+        'applicationProcessEn', 'applicationProcessHi', 'importantInstructionsEn',
+        'importantInstructionsHi', 'officialUrl', 'isActive', 'isFeatured', 'sortOrder', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'category', 'nameEn', 'nameHi', 'descriptionEn', 'descriptionHi',
+        'eligibilityEn', 'eligibilityHi', 'requiredDocumentsEn', 'requiredDocumentsHi',
+        'applicationProcessEn', 'applicationProcessHi', 'importantInstructionsEn',
+        'importantInstructionsHi', 'officialUrl', 'isActive', 'isFeatured', 'sortOrder', 'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.category in ['govt_jobs', 'education', 'certificates', 'digital_govt', 'farmer', 'other'] &&
+      data.nameEn is string && data.nameEn.size() >= 2 && data.nameEn.size() <= 160 &&
+      data.nameHi is string && data.nameHi.size() >= 2 && data.nameHi.size() <= 160 &&
+      data.descriptionEn is string && data.descriptionEn.size() <= 1500 &&
+      data.descriptionHi is string && data.descriptionHi.size() <= 1500 &&
+      data.eligibilityEn is string && data.eligibilityEn.size() <= 1500 &&
+      data.eligibilityHi is string && data.eligibilityHi.size() <= 1500 &&
+      data.requiredDocumentsEn is string && data.requiredDocumentsEn.size() <= 1500 &&
+      data.requiredDocumentsHi is string && data.requiredDocumentsHi.size() <= 1500 &&
+      data.applicationProcessEn is string && data.applicationProcessEn.size() <= 1500 &&
+      data.applicationProcessHi is string && data.applicationProcessHi.size() <= 1500 &&
+      data.importantInstructionsEn is string && data.importantInstructionsEn.size() <= 1500 &&
+      data.importantInstructionsHi is string && data.importantInstructionsHi.size() <= 1500 &&
+      data.officialUrl is string && data.officialUrl.size() <= 500 &&
+      data.isActive is bool &&
+      data.isFeatured is bool &&
+      data.sortOrder is number &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll([
+        'titleEn', 'titleHi', 'bodyEn', 'bodyHi', 'kind', 'linkUrl', 'isActive', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'titleEn', 'titleHi', 'bodyEn', 'bodyHi', 'kind', 'linkUrl', 'isActive', 'createdAt', 'updatedAt'
+      ]) &&
+      data.titleEn is string && data.titleEn.size() >= 2 && data.titleEn.size() <= 200 &&
+      data.titleHi is string && data.titleHi.size() >= 2 && data.titleHi.size() <= 200 &&
+      data.bodyEn is string && data.bodyEn.size() <= 1000 &&
+      data.bodyHi is string && data.bodyHi.size() <= 1000 &&
+      data.kind in ['notification', 'update'] &&
+      data.linkUrl is string && data.linkUrl.size() <= 500 &&
+      data.isActive is bool &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+        'brandName', 'poweredByOne', 'poweredByTwo', 'ownerName', 'whatsappNumber',
+        'phoneNumber', 'email', 'heroTitleEn', 'heroTitleHi', 'heroSubtitleEn', 'heroSubtitleHi',
+        'officeAddressEn', 'officeAddressHi', 'officeHoursEn', 'officeHoursHi', 'googleMapsUrl',
+        'facebookUrl', 'instagramUrl', 'youtubeUrl', 'whatsappChannelUrl',
+        'privacyPolicyEn', 'privacyPolicyHi', 'termsEn', 'termsHi', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'brandName', 'poweredByOne', 'poweredByTwo', 'ownerName', 'whatsappNumber',
+        'phoneNumber', 'email', 'heroTitleEn', 'heroTitleHi', 'heroSubtitleEn', 'heroSubtitleHi',
+        'officeAddressEn', 'officeAddressHi', 'officeHoursEn', 'officeHoursHi', 'googleMapsUrl',
+        'facebookUrl', 'instagramUrl', 'youtubeUrl', 'whatsappChannelUrl',
+        'privacyPolicyEn', 'privacyPolicyHi', 'termsEn', 'termsHi', 'updatedAt'
+      ]) &&
+      data.brandName is string && data.brandName.size() >= 2 && data.brandName.size() <= 120 &&
+      data.poweredByOne is string && data.poweredByOne.size() <= 120 &&
+      data.poweredByTwo is string && data.poweredByTwo.size() <= 120 &&
+      data.ownerName is string && data.ownerName.size() <= 100 &&
+      data.whatsappNumber is string && data.whatsappNumber.size() <= 25 &&
+      data.phoneNumber is string && data.phoneNumber.size() <= 25 &&
+      data.email is string && data.email.size() <= 120 &&
+      data.heroTitleEn is string && data.heroTitleEn.size() <= 200 &&
+      data.heroTitleHi is string && data.heroTitleHi.size() <= 200 &&
+      data.heroSubtitleEn is string && data.heroSubtitleEn.size() <= 600 &&
+      data.heroSubtitleHi is string && data.heroSubtitleHi.size() <= 600 &&
+      data.officeAddressEn is string && data.officeAddressEn.size() <= 300 &&
+      data.officeAddressHi is string && data.officeAddressHi.size() <= 300 &&
+      data.officeHoursEn is string && data.officeHoursEn.size() <= 120 &&
+      data.officeHoursHi is string && data.officeHoursHi.size() <= 120 &&
+      data.googleMapsUrl is string && data.googleMapsUrl.size() <= 500 &&
+      data.facebookUrl is string && data.facebookUrl.size() <= 500 &&
+      data.instagramUrl is string && data.instagramUrl.size() <= 500 &&
+      data.youtubeUrl is string && data.youtubeUrl.size() <= 500 &&
+      data.whatsappChannelUrl is string && data.whatsappChannelUrl.size() <= 500 &&
+      data.privacyPolicyEn is string && data.privacyPolicyEn.size() <= 4000 &&
+      data.privacyPolicyHi is string && data.privacyPolicyHi.size() <= 4000 &&
+      data.termsEn is string && data.termsEn.size() <= 4000 &&
+      data.termsHi is string && data.termsHi.size() <= 4000 &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll([
+        'trackingCode', 'fullName', 'mobileNumber', 'serviceId', 'serviceName',
+        'applicationNumber', 'district', 'address', 'message',
+        'attachmentName', 'attachmentType', 'attachmentDataUrl',
+        'status', 'adminNotes', 'customerUid', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'trackingCode', 'fullName', 'mobileNumber', 'serviceId', 'serviceName',
+        'applicationNumber', 'district', 'address', 'message',
+        'attachmentName', 'attachmentType', 'attachmentDataUrl',
+        'status', 'adminNotes', 'customerUid', 'createdAt', 'updatedAt'
+      ]) &&
+      data.trackingCode is string && data.trackingCode.size() >= 4 && data.trackingCode.size() <= 32 && data.trackingCode.matches('^[A-Z0-9\\-]+$') &&
+      data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+      data.mobileNumber is string && data.mobileNumber.size() >= 10 && data.mobileNumber.size() <= 15 && data.mobileNumber.matches('^[0-9+\\s\\-]{10,15}$') &&
+      data.serviceId is string && data.serviceId.size() >= 1 && data.serviceId.size() <= 128 &&
+      data.serviceName is string && data.serviceName.size() >= 2 && data.serviceName.size() <= 160 &&
+      data.applicationNumber is string && data.applicationNumber.size() <= 80 &&
+      data.district is string && data.district.size() >= 2 && data.district.size() <= 80 &&
+      data.address is string && data.address.size() <= 300 &&
+      data.message is string && data.message.size() <= 2000 &&
+      data.attachmentName is string && data.attachmentName.size() <= 200 &&
+      data.attachmentType is string && data.attachmentType.size() <= 100 &&
+      data.attachmentDataUrl is string && data.attachmentDataUrl.size() <= 450000 &&
+      data.status in ['New', 'Pending', 'Processing', 'Completed', 'Rejected'] &&
+      data.adminNotes is string && data.adminNotes.size() <= 1000 &&
+      data.customerUid is string && data.customerUid.size() <= 128 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidEnquiryStatus(data) {
+      return data.keys().hasAll([
+        'trackingCode', 'serviceName', 'district', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'trackingCode', 'serviceName', 'district', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.trackingCode is string && data.trackingCode.size() >= 4 && data.trackingCode.size() <= 32 && data.trackingCode.matches('^[A-Z0-9\\-]+$') &&
+      data.serviceName is string && data.serviceName.size() >= 2 && data.serviceName.size() <= 160 &&
+      data.district is string && data.district.size() >= 2 && data.district.size() <= 80 &&
+      data.status in ['New', 'Pending', 'Processing', 'Completed', 'Rejected'] &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'name', 'role', 'createdAt']) &&
+      data.keys().hasOnly(['email', 'name', 'role', 'createdAt']) &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+      data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+      data.role in ['owner', 'admin'] &&
+      data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+      allow create: if isValidId(serviceId) && isAdmin() && isValidService(incoming()) && incoming().id == serviceId && incoming().updatedAt == request.time;
+      allow update: if isValidId(serviceId) && isAdmin() && isValidService(incoming()) && incoming().id == existing().id && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'category', 'nameEn', 'nameHi', 'descriptionEn', 'descriptionHi',
+          'eligibilityEn', 'eligibilityHi', 'requiredDocumentsEn', 'requiredDocumentsHi',
+          'applicationProcessEn', 'applicationProcessHi', 'importantInstructionsEn',
+          'importantInstructionsHi', 'officialUrl', 'isActive', 'isFeatured', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isValidId(serviceId) && isAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow get: if isValidId(notificationId);
+      allow list: if true;
+      allow create: if isValidId(notificationId) && isAdmin() && isValidNotification(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(notificationId) && isAdmin() && isValidNotification(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'titleEn', 'titleHi', 'bodyEn', 'bodyHi', 'kind', 'linkUrl', 'isActive', 'updatedAt'
+        ]);
+      allow delete: if isValidId(notificationId) && isAdmin();
+    }
+
+    match /site_config/{configId} {
+      allow get: if isValidId(configId);
+      allow list: if true;
+      allow create: if isValidId(configId) && isAdmin() && isValidSiteConfig(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(configId) && isAdmin() && isValidSiteConfig(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'brandName', 'poweredByOne', 'poweredByTwo', 'ownerName', 'whatsappNumber',
+          'phoneNumber', 'email', 'heroTitleEn', 'heroTitleHi', 'heroSubtitleEn', 'heroSubtitleHi',
+          'officeAddressEn', 'officeAddressHi', 'officeHoursEn', 'officeHoursHi', 'googleMapsUrl',
+          'facebookUrl', 'instagramUrl', 'youtubeUrl', 'whatsappChannelUrl',
+          'privacyPolicyEn', 'privacyPolicyHi', 'termsEn', 'termsHi', 'updatedAt'
+        ]);
+      allow delete: if isValidId(configId) && isAdmin();
+    }
+
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && (isAdmin() || (isVerifiedUser() && existing().customerUid == request.auth.uid));
+      allow list: if isAdmin() || (isVerifiedUser() && resource.data.customerUid == request.auth.uid);
+      allow create: if isValidId(enquiryId) &&
+        isValidEnquiry(incoming()) &&
+        incoming().trackingCode == enquiryId &&
+        incoming().status == 'New' &&
+        incoming().adminNotes == '' &&
+        ((request.auth != null && incoming().customerUid == request.auth.uid) || incoming().customerUid == '') &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/enquiry_status/$(enquiryId));
+      allow update: if isValidId(enquiryId) &&
+        isAdmin() &&
+        isValidEnquiry(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().trackingCode == existing().trackingCode &&
+        incoming().customerUid == existing().customerUid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isValidId(enquiryId) && isAdmin();
+    }
+
+    match /enquiry_status/{trackingCode} {
+      allow get: if isValidId(trackingCode);
+      allow list: if isAdmin();
+      allow create: if isValidId(trackingCode) &&
+        isValidEnquiryStatus(incoming()) &&
+        incoming().trackingCode == trackingCode &&
+        incoming().status == 'New' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/enquiries/$(trackingCode));
+      allow update: if isValidId(trackingCode) &&
+        isAdmin() &&
+        isValidEnquiryStatus(incoming()) &&
+        incoming().trackingCode == existing().trackingCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(trackingCode) && isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(uid) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(uid) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role']);
+      allow delete: if isValidId(uid) && isAdmin() && uid != request.auth.uid;
+    }
+  }
+}

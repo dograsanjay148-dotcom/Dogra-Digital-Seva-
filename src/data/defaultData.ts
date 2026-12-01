@@ -1,7 +1,7 @@
 import { NotificationItem, ServiceCategory, ServiceItem, SiteConfig } from '../types';
 
 export const HERO_BANNER_IMAGE = '/src/assets/images/hero_digital_seva_1796090411844.jpg';
-export const BRAND_EMBLEM_IMAGE = '/src/assets/images/brand_emblem_dogra_1796090411930.jpg';
+export const BRAND_EMBLEM_IMAGE = '/assets/aistudio/file_000000008870820a8e2058169a666192_37033afb.png';
 
 export const JK_DISTRICTS: string[] = [
   'Jammu',

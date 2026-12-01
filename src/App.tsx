@@ -283,13 +283,13 @@ export function AppContent() {
             {!logoImgFailed ? (
               <img
                 src={BRAND_EMBLEM_IMAGE}
-                alt="Dogra Digital Services Emblem"
+                alt="Dogra Digital Seva Official Logo"
                 referrerPolicy="no-referrer"
                 onError={() => setLogoImgFailed(true)}
-                className="w-9 h-9 rounded-lg object-cover border border-slate-200 shrink-0"
+                className="h-10 w-auto sm:h-11 aspect-square object-contain shrink-0"
               />
             ) : (
-              <span className="w-9 h-9 rounded-lg bg-[#0B1F4D] text-amber-300 flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-lg bg-[#0B1F4D] text-amber-300 flex items-center justify-center shrink-0">
                 <Award className="w-5 h-5" />
               </span>
             )}
@@ -298,8 +298,8 @@ export function AppContent() {
             </span>
           </a>
 
-          {/* Zone 2: 4 concise single-line text nav links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          {/* Zone 2: 5 concise single-line text nav links */}
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
             <a
               href="#services"
               className="hover:text-[#0B1F4D] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
@@ -311,6 +311,12 @@ export function AppContent() {
               className="hover:text-[#0B1F4D] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               {t.navUpdates}
+            </a>
+            <a
+              href="#about"
+              className="hover:text-[#0B1F4D] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              {t.navAbout}
             </a>
             <button
               type="button"
@@ -364,6 +370,13 @@ export function AppContent() {
               className="block px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
             >
               {t.navUpdates}
+            </a>
+            <a
+              href="#about"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
+            >
+              {t.navAbout}
             </a>
             <button
               type="button"
@@ -443,13 +456,24 @@ export function AppContent() {
               transition={{ duration: 0.2 }}
               className="lg:col-span-6 flex flex-col justify-center space-y-6"
             >
-              <div className="space-y-3">
-                <h1 className="font-display font-extrabold text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.12] tracking-tight text-[#0B1F4D] [text-wrap:balance]">
-                  {lang === 'hi' ? siteConfig.heroTitleHi : siteConfig.heroTitleEn}
-                </h1>
-                <p className="text-base sm:text-[17px] text-slate-600 leading-relaxed max-w-xl">
-                  {lang === 'hi' ? siteConfig.heroSubtitleHi : siteConfig.heroSubtitleEn}
-                </p>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                {!logoImgFailed && (
+                  <img
+                    src={BRAND_EMBLEM_IMAGE}
+                    alt="Dogra Digital Seva Official 3D Logo"
+                    referrerPolicy="no-referrer"
+                    onError={() => setLogoImgFailed(true)}
+                    className="w-20 h-20 sm:w-24 sm:h-24 aspect-square object-contain shrink-0"
+                  />
+                )}
+                <div className="space-y-2.5">
+                  <h1 className="font-display font-extrabold text-[clamp(1.85rem,3.4vw,3.15rem)] leading-[1.12] tracking-tight text-[#0B1F4D] [text-wrap:balance]">
+                    {lang === 'hi' ? siteConfig.heroTitleHi : siteConfig.heroTitleEn}
+                  </h1>
+                  <p className="text-base sm:text-[17px] text-slate-600 leading-relaxed max-w-xl">
+                    {lang === 'hi' ? siteConfig.heroSubtitleHi : siteConfig.heroSubtitleEn}
+                  </p>
+                </div>
               </div>
 
               {/* Search Bar */}
@@ -897,6 +921,69 @@ export function AppContent() {
                 })}
               </div>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT SECTION */}
+      <section id="about" className="bg-white border-t border-slate-200 py-10 sm:py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="md:col-span-5 flex justify-center">
+            {!logoImgFailed ? (
+              <img
+                src={BRAND_EMBLEM_IMAGE}
+                alt="Official Dogra Digital Seva & Dogra Students Helping Cyber Cafe Logo"
+                referrerPolicy="no-referrer"
+                onError={() => setLogoImgFailed(true)}
+                className="w-48 h-48 sm:w-60 sm:h-60 lg:w-72 lg:h-72 max-w-full aspect-square object-contain"
+              />
+            ) : (
+              <div className="w-48 h-48 rounded-2xl bg-[#0B1F4D] text-amber-300 flex items-center justify-center">
+                <Award className="w-16 h-16" />
+              </div>
+            )}
+          </div>
+
+          <div className="md:col-span-7 space-y-4">
+            <div className="text-xs font-semibold text-amber-700">
+              {siteConfig.poweredByOne} · {siteConfig.poweredByTwo}
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B1F4D] tracking-tight">
+              {lang === 'hi'
+                ? 'डोगरा डिजिटल सर्विसेज के बारे में'
+                : `About ${siteConfig.brandName}`}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+              {lang === 'hi'
+                ? 'डोगरा डिजिटल सर्विसेज (डोगरा स्टूडेंट्स हेल्पिंग साइबर कैफे एवं डोगरा डिजिटल सेवा) छात्रों, किसानों और सभी ग्रामीण व शहरी नागरिकों के लिए एक विश्वसनीय डिजिटल सहायता केंद्र है। हम सरकारी नौकरी के फॉर्म, विश्वविद्यालय प्रवेश, प्रमाण पत्र, डिजिटल सरकारी कार्ड और किसान रजिस्ट्री सेवाएं पारदर्शी मार्गदर्शन और सीधे व्हाट्सएप सपोर्ट के साथ प्रदान करते हैं।'
+                : 'Dogra Digital Services—powered by Dogra Students Helping Cyber Cafe and Dogra Digital Seva—is a trusted citizen, student, and farmer facilitation desk led by Sanjay Dogra. We assist rural and urban citizens with government recruitment applications, university admissions, revenue certificates, digital government cards, and AgriStack farmer services with direct WhatsApp support.'}
+            </p>
+            <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600 border-t border-slate-100">
+              <div>
+                <span className="font-semibold text-[#0B1F4D]">
+                  {lang === 'hi' ? 'संचालक:' : 'Owner:'}{' '}
+                </span>
+                <span>{siteConfig.ownerName}</span>
+              </div>
+              <div>
+                <span className="font-semibold text-[#0B1F4D]">
+                  {lang === 'hi' ? 'ईमेल:' : 'Email:'}{' '}
+                </span>
+                <span>{siteConfig.email}</span>
+              </div>
+              <div>
+                <span className="font-semibold text-[#0B1F4D]">
+                  {lang === 'hi' ? 'व्हाट्सएप एवं कॉल:' : 'WhatsApp & Call:'}{' '}
+                </span>
+                <span className="font-mono-tabular">{siteConfig.whatsappNumber}</span>
+              </div>
+              <div>
+                <span className="font-semibold text-[#0B1F4D]">
+                  {lang === 'hi' ? 'समय:' : 'Hours:'}{' '}
+                </span>
+                <span>{lang === 'hi' ? siteConfig.officeHoursHi : siteConfig.officeHoursEn}</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

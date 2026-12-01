@@ -5,6 +5,7 @@ export const UI_COPY: Record<
   {
     navServices: string;
     navUpdates: string;
+    navAbout: string;
     navTrack: string;
     navAdmin: string;
     applyOnline: string;
@@ -63,6 +64,7 @@ export const UI_COPY: Record<
   en: {
     navServices: 'Services',
     navUpdates: 'Updates',
+    navAbout: 'About',
     navTrack: 'Track Status',
     navAdmin: 'Admin',
     applyOnline: 'Apply Online',
@@ -121,6 +123,7 @@ export const UI_COPY: Record<
   hi: {
     navServices: 'सेवाएं',
     navUpdates: 'अपडेट',
+    navAbout: 'हमारे बारे में',
     navTrack: 'स्थिति जांचें',
     navAdmin: 'एडमिन',
     applyOnline: 'ऑनलाइन आवेदन करें',

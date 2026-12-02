@@ -301,17 +301,17 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-0 sm:p-4 overflow-x-hidden"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#03091D]/75 backdrop-blur-md p-0 sm:p-4 overflow-x-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="application-modal-title"
       onClick={resetAndClose}
     >
       <div
-        className="w-full max-w-full sm:max-w-2xl max-h-[94vh] bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 flex flex-col overflow-hidden"
+        className="animate-dds-modal w-full max-w-full sm:max-w-2xl max-h-[94vh] bg-white rounded-t-3xl sm:rounded-2xl border border-sky-300/35 shadow-[0_24px_64px_rgba(2,8,28,0.65)] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#0B1F4D] text-white px-4 py-4 sm:px-7 flex items-center justify-between gap-3 sm:gap-4 border-b border-[#1E3A8A]">
+        <div className="bg-gradient-to-r from-[#07163E] via-[#0B215A] to-[#113182] text-white px-4 py-4 sm:px-7 flex items-center justify-between gap-3 sm:gap-4 border-b border-sky-400/25">
           <div className="min-w-0 flex-1">
             <h2 id="application-modal-title" className="text-lg sm:text-xl font-bold break-words">
               {t.formTitle}
@@ -363,7 +363,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                 href={submittedResult.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors"
+                className="dds-btn-whatsapp dds-glass-reflection w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl text-white text-sm font-semibold"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" />
                 <span>{t.openWhatsAppNow}</span>
@@ -552,7 +552,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-[#0B1F4D] text-white text-sm font-semibold hover:bg-[#163A8C] disabled:opacity-60 transition-colors"
+                className="dds-btn-primary dds-glass-reflection w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl text-white text-sm font-semibold disabled:opacity-60"
               >
                 <Send className="w-4 h-4 text-amber-300 shrink-0" />
                 <span>{isSubmitting ? t.submitting : t.submitAndWhatsApp}</span>

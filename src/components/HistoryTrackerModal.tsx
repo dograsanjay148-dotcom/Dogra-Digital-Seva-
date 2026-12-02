@@ -174,17 +174,17 @@ export const HistoryTrackerModal: React.FC<HistoryTrackerModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-0 sm:p-4 overflow-x-hidden"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#03091D]/75 backdrop-blur-md p-0 sm:p-4 overflow-x-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="tracker-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-full sm:max-w-2xl max-h-[90vh] bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 flex flex-col overflow-hidden"
+        className="animate-dds-modal w-full max-w-full sm:max-w-2xl max-h-[90vh] bg-white rounded-t-3xl sm:rounded-2xl border border-sky-300/35 shadow-[0_24px_64px_rgba(2,8,28,0.65)] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#0B1F4D] text-white px-4 py-4 sm:px-7 flex items-center justify-between gap-3 sm:gap-4 border-b border-[#1E3A8A]">
+        <div className="bg-gradient-to-r from-[#07163E] via-[#0B215A] to-[#113182] text-white px-4 py-4 sm:px-7 flex items-center justify-between gap-3 sm:gap-4 border-b border-sky-400/25">
           <div className="min-w-0 flex-1">
             <h2 id="tracker-modal-title" className="text-lg sm:text-xl font-bold break-words">
               {t.trackTitle}
@@ -219,7 +219,7 @@ export const HistoryTrackerModal: React.FC<HistoryTrackerModalProps> = ({
               <button
                 type="submit"
                 disabled={isLookingUp}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B1F4D] text-white text-sm font-semibold hover:bg-[#163A8C] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+                className="dds-btn-primary dds-glass-reflection w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl text-white text-sm font-semibold disabled:opacity-60 whitespace-nowrap shrink-0"
               >
                 <Search className="w-4 h-4 text-amber-300 shrink-0" />
                 <span>{t.checkStatus}</span>

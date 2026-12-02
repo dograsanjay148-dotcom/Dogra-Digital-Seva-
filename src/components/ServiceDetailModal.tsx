@@ -50,18 +50,18 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-0 sm:p-4 overflow-x-hidden"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#03091D]/75 backdrop-blur-md p-0 sm:p-4 overflow-x-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="service-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-full sm:max-w-3xl max-h-[92vh] bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 flex flex-col overflow-hidden"
+        className="animate-dds-modal w-full max-w-full sm:max-w-3xl max-h-[92vh] bg-white rounded-t-3xl sm:rounded-2xl border border-sky-300/35 shadow-[0_24px_64px_rgba(2,8,28,0.65)] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="bg-[#0B1F4D] text-white px-4 py-4 sm:px-7 sm:py-5 flex items-start justify-between gap-3 sm:gap-4 border-b border-[#1E3A8A]">
+        <div className="bg-gradient-to-r from-[#07163E] via-[#0B215A] to-[#113182] text-white px-4 py-4 sm:px-7 sm:py-5 flex items-start justify-between gap-3 sm:gap-4 border-b border-sky-400/25">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-amber-300 font-medium mb-1">
               <span>{categoryName}</span>
@@ -182,7 +182,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-800 text-sm font-semibold hover:bg-emerald-100 transition-colors whitespace-nowrap"
+            className="dds-btn-whatsapp dds-glass-reflection w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl text-white text-sm font-semibold whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>{t.whatsappEnquiry}</span>
@@ -190,7 +190,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           <button
             type="button"
             onClick={() => onApply(service)}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-[#0B1F4D] text-white text-sm font-semibold hover:bg-[#163A8C] transition-colors whitespace-nowrap"
+            className="dds-btn-primary dds-glass-reflection w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl text-white text-sm font-semibold whitespace-nowrap"
           >
             <Send className="w-4 h-4 text-amber-300 shrink-0" />
             <span>{t.applyNow}</span>

@@ -22,6 +22,7 @@
     padding: 0;
     overflow-x: clip;
     overscroll-behavior-x: none;
+    background-color: #040b22;
   }
 
   html {
@@ -36,7 +37,11 @@
     max-width: 100%;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
   }
 
@@ -46,8 +51,374 @@
   }
 }
 
+/* ============================================================
+   DOGRA DIGITAL SEVA — GPU-COMPOSITED PREMIUM ANIMATIONS
+   Only animates transform & opacity for silky 60fps Android UI
+   ============================================================ */
+
+@keyframes dds-wave-drift-a {
+  0% {
+    transform: translate3d(-4%, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0) scaleY(1.04);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scaleY(1);
+  }
+}
+
+@keyframes dds-wave-drift-b {
+  0% {
+    transform: translate3d(4%, 0, 0) scaleY(1.03);
+  }
+  50% {
+    transform: translate3d(-4%, 1.5%, 0) scaleY(0.97);
+  }
+  100% {
+    transform: translate3d(4%, 0, 0) scaleY(1.03);
+  }
+}
+
+@keyframes dds-streak-glide {
+  0% {
+    transform: translate3d(-35%, -10%, 0) rotate(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(135%, 22%, 0) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes dds-particle-float {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.75);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(0, -68px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes dds-radial-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.52;
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.06);
+    opacity: 0.78;
+  }
+}
+
+@keyframes dds-logo-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes dds-sheen-sweep {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(230%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes dds-bell-ring {
+  0%,
+  82%,
+  100% {
+    transform: rotate(0deg);
+  }
+  86% {
+    transform: rotate(12deg);
+  }
+  90% {
+    transform: rotate(-10deg);
+  }
+  94% {
+    transform: rotate(6deg);
+  }
+  97% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes dds-wa-halo {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes dds-splash-progress {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes dds-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dds-modal-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dds-tap-ripple {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-dds-wave-a {
+  animation: dds-wave-drift-a 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-dds-wave-b {
+  animation: dds-wave-drift-b 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-dds-streak {
+  animation: dds-streak-glide 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-dds-particle {
+  animation: dds-particle-float 7.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-dds-radial {
+  animation: dds-radial-breathe 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-dds-logo-float {
+  animation: dds-logo-float 5.5s ease-in-out infinite;
+}
+
+.animate-dds-bell {
+  transform-origin: top center;
+  animation: dds-bell-ring 5.5s ease-in-out infinite;
+}
+
+.animate-dds-wa-halo {
+  animation: dds-wa-halo 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-dds-splash-progress {
+  animation: dds-splash-progress 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dds-fade-up {
+  animation: dds-fade-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-dds-modal {
+  animation: dds-modal-pop 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Glass reflection sweep for Logo Frame & Premium Buttons */
+.dds-glass-reflection {
+  position: relative;
+  overflow: hidden;
+}
+
+.dds-glass-reflection::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -45%;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    transparent
+  );
+  transform: translate3d(-130%, 0, 0) skewX(-20deg);
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dds-glass-reflection:hover::after,
+.dds-glass-reflection:focus-visible::after {
+  transform: translate3d(420%, 0, 0) skewX(-20deg);
+}
+
+/* 3D Glass Service Card Surface & Touch Ripple */
+.dds-service-card {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(13, 35, 89, 0.82) 0%,
+    rgba(7, 21, 58, 0.88) 100%
+  );
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 14px 30px -12px rgba(2, 8, 28, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 1px 0 0 rgba(125, 211, 252, 0.18) inset;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.18s ease,
+    box-shadow 0.22s ease;
+}
+
+.dds-service-card:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: rgba(56, 189, 248, 0.52);
+  box-shadow:
+    0 20px 38px -12px rgba(2, 10, 34, 0.85),
+    0 0 24px -4px rgba(14, 165, 233, 0.28),
+    0 1px 0 0 rgba(186, 230, 253, 0.28) inset;
+}
+
+.dds-service-card:active {
+  transform: scale(0.982);
+}
+
+.dds-tap-ripple {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  margin-left: -60px;
+  margin-top: -60px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.36) 0%,
+    rgba(56, 189, 248, 0) 70%
+  );
+  pointer-events: none;
+  animation: dds-tap-ripple 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Premium Button Surfaces */
+.dds-btn-primary {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  box-shadow:
+    0 8px 20px -6px rgba(14, 165, 233, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.25) inset;
+  transition:
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+.dds-btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    0 12px 26px -6px rgba(14, 165, 233, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.32) inset;
+}
+
+.dds-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.dds-btn-whatsapp {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: 1px solid rgba(110, 231, 183, 0.48);
+  box-shadow:
+    0 8px 22px -6px rgba(16, 185, 129, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.24) inset;
+  transition:
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+.dds-btn-whatsapp:hover {
+  filter: brightness(1.07);
+  box-shadow:
+    0 12px 28px -6px rgba(16, 185, 129, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.32) inset;
+}
+
+.dds-btn-whatsapp:active {
+  transform: scale(0.97);
+}
+
+.dds-btn-glass {
+  background: rgba(15, 39, 98, 0.65);
+  border: 1px solid rgba(125, 211, 252, 0.26);
+  box-shadow: 0 6px 18px -8px rgba(2, 8, 28, 0.6);
+  transition:
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.dds-btn-glass:hover {
+  background: rgba(23, 56, 134, 0.82);
+  border-color: rgba(125, 211, 252, 0.52);
+}
+
+.dds-btn-glass:active {
+  transform: scale(0.97);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
